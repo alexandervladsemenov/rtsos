@@ -24,4 +24,5 @@ add_library(core
 target_link_libraries(core
     HDF5::HDF5
     LAPACK::LAPACK
+    hdf5::hdf5_hl_fortran
 )

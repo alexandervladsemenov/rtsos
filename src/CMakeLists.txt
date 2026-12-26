@@ -46,7 +46,17 @@ target_link_libraries(rtsos_PACE_Simulator_DoubleK
     pace_simulator
     hdf5::hdf5_hl_fortran
 )
-
+foreach(t
+    rtsos_GSFC_AC_LUT
+    rtsos_Aerosol_Phmx_Cal
+    rtsos_rao_dg
+    rtsos_PACE_Simulator_DoubleK
+)
+    set_target_properties(${t}
+        PROPERTIES
+            Fortran_MODULE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/${t}.mod
+    )
+endforeach()
 if(DEFINED SKBUILD_SCRIPTS_DIR)
     set(_BINDIR "${SKBUILD_SCRIPTS_DIR}")
 else()
